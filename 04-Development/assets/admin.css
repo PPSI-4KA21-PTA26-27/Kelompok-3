@@ -1,0 +1,22 @@
+/* Tambahan gaya khusus halaman admin (memakai variabel warna dari user.css) */
+.app{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+nav.side{border-right:1px solid var(--line);padding:16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+nav.side h1{font-size:15px;letter-spacing:.1em;margin:0 0 14px}
+nav.side a{padding:10px 12px;border-radius:8px;text-decoration:none;white-space:nowrap}
+nav.side a.on{background:var(--btn);color:var(--bt)}
+nav.side a.bawah-menu{margin-top:auto}
+.bd{background:var(--red);color:#fff;border-radius:99px;padding:0 7px;font-size:11px;margin-left:4px}
+.konten{padding:20px;max-width:1000px;width:100%;margin:0 auto}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:14px}
+.stat .card{margin:0}.stat b{display:block;font-size:26px}
+.filter{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:8px;align-items:end;margin-bottom:12px}
+.filter label{margin:0 0 3px}
+.telat{color:var(--red);font-weight:700}
+.bw{height:10px;border-radius:5px;background:var(--btn);min-width:2px}
+.hapus-kecil{font-size:13px}
+@media(max-width:800px){
+  .app{grid-template-columns:1fr}
+  nav.side{height:auto;flex-direction:row;overflow-x:auto;z-index:5;background:var(--bg);border-right:0;border-bottom:1px solid var(--line);padding:8px}
+  nav.side h1{display:none}nav.side a.bawah-menu{margin-top:0}
+  .filter{grid-template-columns:1fr 1fr}
+}
