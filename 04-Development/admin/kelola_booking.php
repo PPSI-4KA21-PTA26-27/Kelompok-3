@@ -7,7 +7,7 @@ $per = 20;
 $hal = max(1, (int)($_GET['hal'] ?? 1));
 [$daftar, $total] = cari_pesanan($conn, $f, $per, ($hal - 1) * $per);
 $halTotal = max(1, (int)ceil($total / $per));
-$qs = function($h) use($f){ return e('booking.php?'.http_build_query(array_filter($f, 'strlen') + ['hal' => $h])); };
+$qs = function($h) use($f){ return e('kelola_booking.php?'.http_build_query(array_filter($f, 'strlen') + ['hal' => $h])); };
 
 admin_atas('Daftar Booking', 'booking');
 ?>
@@ -22,7 +22,7 @@ admin_atas('Daftar Booking', 'booking');
   <button class="btn" type="submit" style="margin:0">Terapkan</button>
 </form>
 <p class="mut"><?= $total ?> booking • halaman <?= $hal ?>/<?= $halTotal ?></p>
-<?php foreach($daftar as $p) echo kartu_pesanan($p, 'booking.php'); ?>
+<?php foreach($daftar as $p) echo kartu_pesanan($p, 'kelola_booking.php'); ?>
 <?php if(!$daftar): ?><div class="card c">Belum ada data.</div><?php endif; ?>
 <?php if($halTotal > 1): ?>
 <p>

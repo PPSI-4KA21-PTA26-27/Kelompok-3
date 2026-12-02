@@ -43,7 +43,7 @@ admin_atas('Kapasitas Slot', 'kalender');
   <?php foreach($mobil as $p): ?>
     <div class="baris" style="padding:6px 0;border-top:1px solid var(--line)">
       <span><b><?= e($p['nomor_polisi']) ?></b> <span class="mut"><?= e($p['tipe']) ?> • <?= e($p['nama']) ?></span></span>
-      <a href="detail.php?id=<?= (int)$p['id_booking'] ?>"><?= pill($p['status']) ?></a>
+      <a href="kelola_detail.php?id=<?= (int)$p['id_booking'] ?>"><?= pill($p['status']) ?></a>
     </div>
   <?php endforeach; ?>
   <?php if(!$mobil): ?><p class="mut">Kosong.</p><?php endif; ?>
