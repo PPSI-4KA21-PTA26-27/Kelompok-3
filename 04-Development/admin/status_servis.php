@@ -35,7 +35,7 @@ admin_atas('Status Servis', 'status_servis');
       <div class="mut" style="margin: 8px 0">Layanan: <?= e($p['keluhan']) ?></div>
       
       <div class="baris" style="justify-content:flex-start; gap:8px; margin-top:12px; flex-wrap: wrap;">
-        <a class="btn abu" href="detail.php?id=<?= $p['id_booking'] ?>">Detail</a>
+        <a class="btn abu" href="kelola_detail.php?id=<?= $p['id_booking'] ?>">Detail</a>
         
         <?php if($p['status'] === 'Pending'): ?>
           <form method="post" action="aksi.php" class="inl">
@@ -53,12 +53,14 @@ admin_atas('Status Servis', 'status_servis');
             <input type="hidden" name="kembali" value="status_servis.php">
             <button class="btn" type="submit">Mulai Servis</button>
           </form>
-        <?php elseif($p['status'] === 'Sedang Dikerjakan'): ?>
-          <form method="post" action="aksi.php" class="inl">
+          <?php elseif($p['status'] === 'Sedang Dikerjakan'): ?>
+          <form method="post" action="aksi.php" class="inl" style="display:flex; gap:4px;">
             <?= csrf_field() ?>
             <input type="hidden" name="id" value="<?= $p['id_booking'] ?>">
             <input type="hidden" name="ke" value="Selesai">
             <input type="hidden" name="kembali" value="status_servis.php">
+            <!-- Tambahan input catatan wajib -->
+            <input type="text" name="catatan" placeholder="Catatan pekerjaan (wajib)" required style="width:180px; padding:8px; border-radius:8px; border:1px solid var(--line); font-size:14px;">
             <button class="btn" type="submit">Selesai</button>
           </form>
         <?php endif; ?>

@@ -29,6 +29,13 @@ admin_atas('Riwayat Servis per Plat', 'plat');
     <?php else: ?>
       <p class="mut">Tanpa catatan pekerjaan.</p>
     <?php endif; ?>
+    
+    <?php if(!empty($r['id_booking'])): ?>
+      <a class="btn abu" style="margin-top: 12px;" href="kelola_detail.php?id=<?= (int)$r['id_booking'] ?>">Lihat Detail Pesanan</a>
+    <?php else: ?>
+      <span class="mut" style="display:block; margin-top:12px; font-size:12px;">Detail pesanan tidak tersedia.</span>
+    <?php endif; ?>
+    
   </div>
   <?php endforeach; ?>
 <?php endif; ?>
